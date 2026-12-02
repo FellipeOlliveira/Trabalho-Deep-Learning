@@ -1,0 +1,19 @@
+# Dependências para rodar os notebooks de MODELAGEM:
+#   previsao_mocambique.ipynb
+#   previsao_mocambique_base_vs_enriquecido_executado.ipynb
+#   previsao_vazao_xgboost_lstm.ipynb
+#
+# Instalação:  pip install -r requirements.txt
+# Python 3.10 ou superior.
+# Testado com: Python 3.13, numpy 2.5, pandas 3.0, matplotlib 3.11, pyarrow 26, xgboost 3.4, torch 2.15 (CPU).
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+pyarrow>=14          # gravação/leitura de .parquet (previsões e cache)
+xgboost>=2.0
+torch>=2.1           # LSTM; usa GPU (CUDA) se houver, senão CPU
+
+# Para abrir e executar os notebooks
+jupyterlab>=4.0
+ipykernel>=6.0
+nbconvert>=7.0

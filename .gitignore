@@ -1,0 +1,19 @@
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Saídas geradas pelos notebooks (podem ser recriadas executando-os)
+output/cache_clima/
+output/modelagem/
+output/modelagem_mocambique/
+output/modelagem_mocambique_nivel/
+output/*.parquet
+output/*.gpkg
+output/mocambique_cobertura_estacoes.csv
+output/mocambique_barragens_diario_clima.csv
+
+# Arquivos temporários do Excel
+~$*

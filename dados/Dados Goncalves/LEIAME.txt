@@ -1,0 +1,4 @@
+Esta pasta deve conter os arquivos .xlsx de qualidade da água ("Dados Goncalves")
+usados por analise_bacias_mocambique.ipynb (glob 'dados/Dados Goncalves/*.xlsx').
+Esses arquivos NÃO estavam em nenhum dos zips do repositório; copie-os para cá.
+Sem eles, as células de qualidade da água desse notebook não encontram dados.

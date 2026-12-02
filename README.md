@@ -42,30 +42,90 @@ Os notebooks estão numerados na ordem em que o trabalho evoluiu. Cada um é doc
 
 ## Como reproduzir
 
-1. Instale as dependências:
+### Estrutura da pasta
+
+Os notebooks usam caminhos relativos (`dados/` e `output/`), então ficam **na raiz**, ao lado dessas pastas:
+
+```text
+Trabalho-Deep-Learning/
+├── README.md
+├── requirements.txt             # dependências da modelagem (torch, xgboost, pandas...)
+├── requirements-opcional.txt    # extras da preparação/exploração (geopandas, plotly...)
+├── verificar_estrutura.py       # confere pacotes e arquivos de entrada antes de rodar
+├── *.ipynb                      # notebooks
+├── dados/                       # dados brutos (Excel e CSV)
+│   ├── Dados de Maputo, Umbeluzi e Incomati/   # Maput.xlsx e Umbeluz.xlsx
+│   ├── Dados Goncalves/                        # (vazia: ver "O que falta" abaixo)
+│   ├── inmacom - Dados/                        # inmacom-verified-flow - *.csv
+│   └── SA/                                     # África do Sul
+├── output/                      # entradas processadas e saídas dos notebooks
+│   ├── mocambique_hidrometricas_diario_clima.csv   # entrada dos notebooks de modelagem
+│   └── dataset_consolidado_clima.csv               # entrada do notebook de vazão
+└── _zips_originais/             # os .zip originais (backup; já estão extraídos acima)
+```
+
+### Passo a passo
+
+1. Crie um ambiente virtual (Python 3.10 ou superior) e instale as dependências.
+
+   Windows (PowerShell):
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+
+   Linux/macOS:
 
    ```bash
-   pip install pandas numpy scipy scikit-learn xgboost torch matplotlib seaborn openpyxl pyarrow jupyter
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
    ```
 
-   O `geopandas` só é necessário nos notebooks de enriquecimento.
+   Os notebooks de preparação e exploração precisam também de `pip install -r requirements-opcional.txt`.
 
-2. Organize as pastas ao lado dos notebooks:
-
-   ```text
-   .
-   ├── dados/        # arquivos de entrada brutos (Excel e CSV)
-   ├── output/       # saídas dos notebooks (CSV, Parquet, figuras, caches)
-   └── *.ipynb
-   ```
-
-3. Execute na ordem: preparação (os três primeiros) e depois a modelagem. Os notebooks de modelagem de Moçambique leem `output/mocambique_hidrometricas_diario_clima.csv`.
-
-4. Os notebooks de sementes e de GRU × LSTM × XGBoost têm um **modo rápido** para testar o código em poucos minutos. Ative com a variável de ambiente `NB_RAPIDO=1`. Eles gravam *cache* por divisão (`RETOMAR=True`), então uma execução interrompida continua de onde parou.
+2. Confira se está tudo no lugar:
 
    ```bash
-   NB_RAPIDO=1 jupyter nbconvert --to notebook --execute previsao_mocambique_gru_lstm_xgboost.ipynb
+   python verificar_estrutura.py
    ```
+
+3. Abra o Jupyter **a partir da raiz da pasta** e execute os notebooks:
+
+   ```bash
+   jupyter lab
+   ```
+
+4. Os três notebooks de modelagem rodam direto, sem etapa de preparação, porque os CSVs de entrada já estão em `output/`:
+
+   | Notebook | Lê de `output/` | Grava em |
+   |---|---|---|
+   | `previsao_mocambique.ipynb` (7 estações, nível) | `mocambique_hidrometricas_diario_clima.csv` | `output/modelagem_mocambique_nivel/` |
+   | `previsao_mocambique_base_vs_enriquecido_executado.ipynb` (2 estações, vazão) | `mocambique_hidrometricas_diario_clima.csv` | `output/modelagem_mocambique/` |
+   | `previsao_vazao_xgboost_lstm.ipynb` | `dataset_consolidado_clima.csv` e `mocambique_hidrometricas_diario_clima.csv` | `output/modelagem/` |
+
+5. Os dois notebooks `previsao_mocambique*` têm um **modo rápido** para testar o código em poucos minutos (não use para tirar conclusões). Ative com a variável de ambiente `NB_RAPIDO=1` antes de abrir o Jupyter ou de executar via `nbconvert`:
+
+   ```powershell
+   # Windows (PowerShell)
+   $env:NB_RAPIDO = "1"
+   jupyter nbconvert --to notebook --execute previsao_mocambique.ipynb --output-dir output
+   ```
+
+   ```bash
+   # Linux/macOS
+   NB_RAPIDO=1 jupyter nbconvert --to notebook --execute previsao_mocambique.ipynb --output-dir output
+   ```
+
+Tempo de referência medido em um computador de 2 CPUs, sem GPU: `previsao_mocambique.ipynb` em modo rápido leva cerca de 5 minutos, `previsao_mocambique_base_vs_enriquecido_executado.ipynb` em modo rápido cerca de 4 minutos e `previsao_vazao_xgboost_lstm.ipynb` (sem modo rápido) cerca de 9 minutos. Sem o modo rápido, os dois primeiros demoram bem mais.
+
+### O que falta no repositório
+
+- **`mocambique_consolidacao_enriquecimento.ipynb`** (regera o CSV de Moçambique): precisa de uma planilha de relação de estações (`.xlsx` com "rela" no nome), que não está em nenhum dos zips, e de internet (API de clima Open-Meteo). Sem ela não é possível refazer essa etapa; o CSV pronto já está em `output/`.
+- **`analise_bacias_mocambique.ipynb`**: lê `dados/Dados Goncalves/*.xlsx` (qualidade da água), que também não está nos zips. As células de qualidade da água ficam sem dados até esses arquivos serem copiados.
+- **Notebooks citados na seção "Notebooks" que não estão neste repositório:** `consolidacao_enriquecimento`, `enriquecimento_climatico`, `xgboost_vazao`, `previsao_mocambique_base_vs_enriquecido` (sem `_executado`), `previsao_mocambique_lstm_sementes` e `previsao_mocambique_gru_lstm_xgboost`. O `previsao_mocambique_nivel_7estacoes` corresponde ao arquivo `previsao_mocambique.ipynb`, que tem outro nome aqui.
 
 ## Arquitetura e hiperparâmetros
 

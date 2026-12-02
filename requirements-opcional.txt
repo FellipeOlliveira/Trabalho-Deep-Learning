@@ -1,0 +1,12 @@
+# Só necessárias para os notebooks de PREPARAÇÃO/EXPLORAÇÃO dos dados:
+#   mocambique_consolidacao_enriquecimento.ipynb  (geopandas, requests, openpyxl, pyarrow)
+#   analise_bacias_mocambique.ipynb               (geopandas, plotly, polars, pygwalker, seaborn, openpyxl)
+#
+# Instalação:  pip install -r requirements.txt -r requirements-opcional.txt
+geopandas>=0.14
+requests>=2.31
+openpyxl>=3.1
+seaborn>=0.13
+plotly>=5.18
+polars>=0.20
+pygwalker>=0.4

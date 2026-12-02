@@ -1,0 +1,9 @@
+Dados brutos de entrada (extraídos de Datasets.zip e "inmacom - Dados.zip").
+
+ Dados de Maputo, Umbeluzi e Incomati/  Maput.xlsx, Umbeluz.xlsx  (caminho fixo usado por analise_bacias_mocambique.ipynb)
+ inmacom - Dados/                        inmacom-verified-flow - *.csv
+ SA/                                     dados da África do Sul (barragens e vazão)
+ demais arquivos                         barragens, coordenadas, Eswatini, INMACOM_Stations.csv
+
+Faltando para o notebook de consolidação: a planilha de relação de estações (um .xlsx cujo nome contenha "rela").
+Faltando para a análise de bacias: os .xlsx de "Dados Goncalves/".
